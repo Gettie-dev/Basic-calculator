@@ -1,0 +1,96 @@
+<html>
+    <title>Calculator project</title>
+    <head>
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+
+    <body>
+        <table border="1">
+            <tr>
+                <td colspan="4">
+                    <input type="text" id="inputbox" value="0"/>
+                </td>
+                
+            </tr>
+            <tr>
+                <td class="digitbtn" onclick="digitbtn(7)">7</td>
+                <td class="digitbtn" onclick="digitbtn(8)">8</td>
+                <td class="digitbtn" onclick="digitbtn(9)">9</td>
+                <td class="operator" onclick="operatorbtn('/')">/</td>
+            </tr>
+            <tr>
+                <td class="digitbtn" onclick="digitbtn(4)">4</td>
+                <td class="digitbtn" onclick="digitbtn(5)">5</td>
+                <td class="digitbtn" onclick="digitbtn(6)">6</td>
+                <td class="operator" onclick="operatorbtn('*')">*</td>
+            </tr>
+            <tr>
+                <td class="digitbtn" onclick="digitbtn(1)">1</td>
+                <td class="digitbtn" onclick="digitbtn(2)">2</td>
+                <td class="digitbtn" onclick="digitbtn(3)">3</td>
+                <td class="operator" onclick="operatorbtn('-')">-</td>
+            </tr>
+            <tr>
+                <td class="digitbtn" colspan="2" onclick="digitbtn(0)">0</td>
+                <td class="acbtn" onclick="btnAc()">AC</td>
+                <td class="operator" onclick="operatorbtn('+')">+</td>
+            </tr>
+            <tr>
+                
+                <td class="operator" colspan="4" onclick="equal()">=</td>
+            </tr>
+
+        </table>
+
+        <script>
+            let newline=true;
+            let value1;
+            let cOperator;
+
+            function digitbtn(button){
+
+                if (newline){
+                    document.getElementById("inputbox").value = button;
+                    newline=false;
+                }else {
+                    const currentValue= document.getElementById("inputbox").value;
+                    document.getElementById("inputbox").value = currentValue + button;
+                }
+            }
+            function btnAc(){
+                document.getElementById("inputbox").value = 0;
+                newline=true;
+            }
+            function operatorbtn(operator){
+                cOperator=operator;
+                value1=parseInt(document.getElementById("inputbox").value);
+                newline=true;
+            }
+            
+            function equal(){
+                let value2=parseInt(document.getElementById("inputbox").value);
+                let finalTotal;
+
+                switch(cOperator){
+                    case "+":
+                        finalTotal = value1 + value2;
+                    break;
+
+                    case "-":
+                        finalTotal = value1 - value2;
+                    break;
+
+                    case "/":
+                        finalTotal = value1 / value2;
+                    break;
+
+                    case "*":
+                        finalTotal = value1 * value2;
+                    break;
+                }
+                document.getElementById("inputbox").value = finalTotal;
+            }
+        </script>
+
+    </body>
+</html>
